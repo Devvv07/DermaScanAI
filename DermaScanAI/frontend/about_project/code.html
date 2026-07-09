@@ -1,0 +1,312 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>About DermaScan AI | Clinical Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/footer.css">
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#6b6d6e",
+                    "secondary-container": "#d0e1fb",
+                    "surface": "#faf8ff",
+                    "inverse-primary": "#b4c5ff",
+                    "on-tertiary-fixed-variant": "#454748",
+                    "tertiary": "#525556",
+                    "surface-container-high": "#e7e7f3",
+                    "secondary": "#505f76",
+                    "primary-container": "#2563eb",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-tertiary-fixed": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#ededf9",
+                    "surface-bright": "#faf8ff",
+                    "inverse-surface": "#2e3039",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#00174b",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "primary": "#004ac6",
+                    "tertiary-fixed-dim": "#c5c7c8",
+                    "on-background": "#191b23",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-secondary-fixed": "#0b1c30",
+                    "tertiary-fixed": "#e1e3e4",
+                    "surface-container-low": "#f3f3fe",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "surface-tint": "#0053db",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#191b23",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#54647a",
+                    "on-primary": "#ffffff",
+                    "background": "#faf8ff",
+                    "on-tertiary-container": "#eff0f1",
+                    "surface-container-highest": "#e1e2ed",
+                    "surface-dim": "#d9d9e5",
+                    "primary-fixed": "#dbe1ff",
+                    "outline": "#737686",
+                    "surface-variant": "#e1e2ed",
+                    "outline-variant": "#c3c6d7",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#eeefff",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#434655",
+                    "inverse-on-surface": "#f0f0fb",
+                    "on-primary-fixed-variant": "#003ea8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "38px",
+                    "xs": "6px",
+                    "gutter": "20px",
+                    "sm": "10px",
+                    "2xl": "56px",
+                    "md": "20px",
+                    "container-margin": "28px",
+                    "base": "6px",
+                    "lg": "28px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "mono-label": ["JetBrains Mono"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["38px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["19px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "title-md": ["21px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "mono-label": ["14px", {"lineHeight": "18px", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #faf8ff;
+            color: #191b23;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .clinical-shadow {
+            box-shadow: 0px 4px 12px rgba(31, 41, 55, 0.05);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E5E7EB;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen overflow-hidden">
+<!-- SideNavBar (Left) -->
+<aside class="hidden md:flex h-screen w-72 flex-col py-md bg-surface-container-low border-r border-outline-variant fixed left-0 top-0 z-50">
+
+<nav class="flex-1 space-y-1">
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 rounded-lg mx-2 my-1 p-md flex items-center gap-md font-label-md text-label-md" href="../dashboard/code.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 rounded-lg mx-2 my-1 p-md flex items-center gap-md font-label-md text-label-md" href="../prediction_history/code.html">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="">Prediction History</span>
+</a>
+<!-- Active Tab: About Project -->
+<a class="bg-secondary-container text-on-secondary-container rounded-lg mx-2 my-1 p-md flex items-center gap-md font-label-md text-label-md scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="info" style="font-variation-settings: &quot;FILL&quot; 1;">info</span>
+<span class="">About Project</span>
+</a>
+</nav>
+
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 flex flex-col h-screen overflow-y-auto relative">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest py-sm w-full flex justify-between items-center px-lg border-b border-outline-variant"><div class="flex items-center gap-4">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv5m_Vbt2V9DudTw-50Evz1D6ffGD9z0a4bbPX_JsE5mPucft569RLVKsI9j2T90bh1FNUX9xSZkam2B607Lzagks9tCH4DPcmOkDbZhlAguUAgaeebfhjo86LGLYRdDt85g5mWDXI8NhYniYCtGAnbdQyqQn6Ksy-IQj-pMDXqrDnbmeNRNP34i_xfuI-oZ1-j7WPbdk__SGwALHwjJ61Y3-59B77Vitib_QShZdyHLPHuRG9RFWSybYQo3MxLErTf6bFXLmeOlk" alt="DermaScan AI Logo" class="h-8 w-auto object-contain"><span class="font-headline-md text-headline-md font-bold text-primary">DermaScan AI</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center gap-2 px-4 py-2 bg-surface-container-low rounded-full border border-outline-variant">
+
+
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-low p-2 rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-low p-2 rounded-full transition-colors">help</button>
+<div class="flex items-center gap-2 border-l border-outline-variant pl-4">
+<div class="text-right hidden sm:block">
+<p class="text-body-md font-bold text-on-surface leading-tight">Dr. Julianne Smith</p>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tighter">Chief Dermatologist</p>
+</div>
+<img class="w-10 h-10 rounded-full border border-primary object-cover" alt="Dr. Julianne Smith" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI9ko7CWFpBKnmU6KpjULIfyv8A8RmJOrTdhyTsDZaS0qP58lvgtxoghasW_Mt31SYK8irEGRWKhZJoildg3cH5es94GtldRTxk8pLqkaKfA959pvr5d5A2iQ8nkHuFQA8vwUQNxPlsbgLAA0lkotSKyfEehN7fT9NoymVJtn-gRFDggaV4_9Q93VTgZoQtwYll_oPWeEIFH5_REE4kkyo-ZPDoxZMY6eVhM4_RAh8ZB6TDO1vFgljasFSDrAYSP-DuQrXiGFqCFo">
+</div>
+</div>
+</div></header>
+<!-- Canvas / Content -->
+<div class="p-lg md:p-2xl max-w-6xl mx-auto w-full flex-1">
+<!-- Hero Header Section -->
+<div class="relative mb-xl rounded-2xl overflow-hidden h-64 clinical-shadow" style="transform: translateY(0px); transition: transform 0.2s ease-out;">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A sophisticated macro photograph of human skin cells visualized through a futuristic blue and cyan digital interface. Floating AI nodes and data connection lines overlay the organic texture, representing high-tech dermatological analysis. The lighting is ethereal and high-key, conveying a sense of sterile, advanced clinical intelligence." style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuC-xFPEVLCPH2JIdPuJgucTcgCjsjzOecRO9F_EMSxfDf5Ulf-W_ENReDvvHUf5wOzjEIzk-B3ntJVMJMNoio789_JepBRQ9uA_7ekYbSnp_6y2IGaOkf2LpGTvk5pjlteNo4xyT--9uZIHltwzWr2mgbP7JMbSNl3WDYISl7Vj01H5kr9uNrbhubF5kZhqsJDLh0ood8yL4iZnbdDnNkCjxH2afj4OLukSFTymvcYsohDr__yNQ-ZvQ5svDv9TYumjVo5q1Gz1DyU&quot;);"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex flex-col justify-end p-xl">
+<div class="text-white">
+<span class="font-label-md text-label-md bg-white/20 backdrop-blur px-3 py-1 rounded-full border border-white/30 inline-block mb-3">Project Documentation</span>
+<h2 class="font-display-lg text-display-lg text-white">About DermaScan AI</h2>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Sidebar / Quick Navigation (Editorial Style) -->
+<nav class="lg:col-span-3 space-y-6 hidden lg:block">
+<div class="sticky top-24">
+<p class="text-label-md font-label-md text-outline uppercase tracking-widest mb-4">Contents</p>
+<ul class="space-y-4">
+<li class=""><a class="font-body-md text-body-md text-primary font-bold flex items-center gap-2" href="#overview"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Overview</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#dataset">The HAM10000 Dataset</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#privacy">Privacy &amp; Security</a></li>
+<li class=""><a class="font-body-md text-body-md text-error hover:opacity-80 transition-opacity" href="#disclaimer">Medical Disclaimer</a></li>
+</ul>
+<div class="mt-12 p-lg bg-surface-container-highest rounded-xl border border-outline-variant">
+<p class="font-title-md text-title-md mb-2">Technical Core</p>
+<p class="text-body-md font-body-md text-on-surface-variant mb-4">Powered by a trained CNN model optimized for skin lesion classification.</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-white px-2 py-1 rounded text-[10px] font-mono-label border border-outline-variant">Keras/TensorFlow</span>
+<span class="bg-white px-2 py-1 rounded text-[10px] font-mono-label border border-outline-variant">CNN Architecture</span>
+<span class="bg-white px-2 py-1 rounded text-[10px] font-mono-label border border-outline-variant">HAM10000</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Editorial Content -->
+<div class="lg:col-span-9 space-y-xl">
+<!-- Main Narrative Card -->
+<section class="bg-surface-container-lowest p-lg md:p-xl rounded-2xl border border-outline-variant clinical-shadow" id="overview" style="transform: translateY(0px); transition: transform 0.2s ease-out;">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed mb-6">
+                            DermaScan AI is a web-based application that uses machine learning to classify skin lesions from dermatoscopic images. Built on the <span class="font-bold text-primary">HAM10000 dataset</span> — a benchmark collection of over 10,000 dermatoscopic images spanning seven common lesion categories — the system analyzes an uploaded photo and returns a predicted lesion type along with a confidence score.
+                        </p>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                            The goal of the project is to give users a fast, accessible starting point for understanding a skin concern, not to replace professional medical evaluation. A trained convolutional neural network (CNN) powers the classification, distinguishing between conditions ranging from benign moles and keratoses to more serious lesions like melanoma and basal cell carcinoma.
+                        </p>
+</section>
+<!-- Dataset & Intelligence Bento -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<section class="bg-white p-lg rounded-2xl border border-outline-variant clinical-shadow flex flex-col" id="dataset" style="transform: translateY(0px); transition: transform 0.2s ease-out;">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+</div>
+<h3 class="font-headline-md text-headline-md">The HAM10000 Dataset</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex-1">
+                                Our model is trained on a "Human Against Machine with 10,000 training images" dataset. It encompasses a diverse range of skin types and lesion varieties, providing the robust foundational data necessary for clinical-grade classification accuracy.
+                            </p>
+</section>
+<section class="bg-white p-lg rounded-2xl border border-outline-variant clinical-shadow flex flex-col" id="privacy">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Privacy &amp; Security</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex-1">
+                                DermaScan AI is <span class="font-bold">privacy-first</span>. Images are used only to generate a prediction, and scan history is stored locally in the user's browser rather than on a remote server. We prioritize patient confidentiality through local-first data processing.
+                            </p>
+</section>
+</div>
+<!-- Medical Info / Action Box -->
+<section class="bg-surface-container rounded-2xl p-lg flex flex-col md:flex-row gap-lg items-center">
+<div class="flex-1">
+<h4 class="font-title-md text-title-md mb-2">Guided Intelligence</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                Each prediction is paired with plain-language information about the condition and a recommendation on next steps, such as consulting a dermatologist. We bridge the gap between complex AI output and actionable human understanding.
+                            </p>
+</div>
+<button class="bg-primary text-white px-lg py-3 rounded-lg font-label-md text-label-md flex items-center gap-2 hover:opacity-90 transition-opacity">
+                            View Prediction Guide <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</section>
+<!-- Disclaimer Section (Visually Distinct) -->
+<section class="bg-error-container border border-error/20 p-xl rounded-2xl flex items-start gap-lg" id="disclaimer">
+<span class="material-symbols-outlined text-error text-4xl" data-icon="warning" style="font-variation-settings: &quot;FILL&quot; 1;">warning</span>
+<div class="space-y-4">
+<h3 class="font-headline-md text-headline-md text-on-error-container">Medical Disclaimer</h3>
+<p class="font-body-md text-body-md text-on-error-container opacity-90 leading-relaxed">
+                                DermaScan AI is built as an educational prototype and is <span class="font-bold underline">not a certified medical device</span>. The analysis provided by the system does not replace diagnosis by a licensed dermatologist or medical professional. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
+                            </p>
+</div>
+</section>
+</div>
+</div>
+<!-- Unified Footer -->
+<footer class="global-footer">
+    <div class="global-footer-brand">
+        <span class="global-footer-logo">DermaScan AI</span>
+        <span class="global-footer-authors">Made by Hitanshu, Ishani and Dev © 2026</span>
+    </div>
+    <div class="global-footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Contact Support</a>
+    </div>
+</footer>
+</div>
+</main>
+<!-- FAB (Suppressed on this page as per Relevance Check rule for Details/About screens) -->
+<script>
+        // Simple Micro-interaction for smooth scrolling to sections
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Hover animation for cards
+        const cards = document.querySelectorAll('.clinical-shadow');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'transform 0.2s ease-out';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>DermaScan AI - Clinical Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/footer.css">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .clinical-shadow {
+            box-shadow: 0px 4px 12px rgba(31, 41, 55, 0.05);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#ededf9",
+                        "on-background": "#191b23",
+                        "surface": "#faf8ff",
+                        "primary-container": "#2563eb",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-surface": "#191b23",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary-fixed": "#00174b",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "background": "#faf8ff",
+                        "on-error": "#ffffff",
+                        "outline": "#737686",
+                        "inverse-on-surface": "#f0f0fb",
+                        "surface-tint": "#0053db",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-secondary-fixed": "#0b1c30",
+                        "error": "#ba1a1a",
+                        "primary": "#004ac6",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-container": "#eff0f1",
+                        "surface-variant": "#e1e2ed",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-tertiary-fixed": "#191c1d",
+                        "outline-variant": "#c3c6d7",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "surface-bright": "#faf8ff",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-high": "#e7e7f3",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2e3039",
+                        "surface-container-low": "#f3f3fe",
+                        "on-error-container": "#93000a",
+                        "secondary": "#505f76",
+                        "surface-dim": "#d9d9e5",
+                        "tertiary-container": "#6b6d6e",
+                        "secondary-container": "#d0e1fb",
+                        "on-primary-container": "#eeefff",
+                        "tertiary": "#525556"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.35rem",
+                        "lg": "0.6rem",
+                        "xl": "0.9rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "28px",
+                        "gutter": "20px",
+                        "2xl": "56px",
+                        "sm": "10px",
+                        "md": "20px",
+                        "xs": "6px",
+                        "base": "6px",
+                        "xl": "38px",
+                        "container-margin": "28px"
+                    },
+                    "fontFamily": {
+                        "mono-label": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-label": ["14px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["38px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["19px", {"lineHeight": "30px", "fontWeight": "400"}],
+                        "title-md": ["21px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-lg py-sm max-w-full bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-md">
+<img alt="DermaScan AI Medical Logo" class="w-10 h-10 object-cover rounded-md" src="https://lh3.googleusercontent.com/aida/AP1WRLtNAg4eX6DNxcfmvgRiKy4vLRGvU1YwPkMUPkvAumgcxjXlbqcwYsK_eyqyXstAHL8oygYjgT4rkBK50LHmzdlsnBJXKjojiMP05nrcMuLrI423l_04e_tuFA60OY2mVULjP8J4yn-SLin7KqqPBjk_N48m8CSEo5TL9vPWiGOHuUdPG3HHlBx5ARr7Rk2ryYONh4RGNnM03JKRlc3OTWX_dxxCbab9ay3l7wmdFacYVyxQ7Sd_JeedFw"><span class="font-headline-md text-headline-md font-bold text-on-surface">DermaScan AI</span>
+<div class="hidden md:flex gap-md ml-xl">
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-md py-xs rounded font-body-md" href="../dashboard/code.html">Clinical Workspace</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-md py-xs rounded font-body-md" href="../prediction_history/code.html">Patient Logs</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-md py-xs rounded font-body-md" href="../about_project/code.html">Research</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden sm:flex items-center bg-surface-container-low rounded-full px-md py-xs border border-outline-variant">
+<span class="material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md ml-xs w-48" placeholder="Search patient ID..." type="text">
+</div>
+<button class="p-xs rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">notifications</span>
+</button>
+<button class="flex items-center gap-xs p-xs rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: &quot;FILL&quot; 1;">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-76px)]">
+<!-- SideNavBar -->
+<aside class="hidden md:flex fixed left-0 top-[76px] h-[calc(100vh-76px)] w-72 bg-surface-container-low border-r border-outline-variant flex-col p-md gap-sm">
+<nav class="flex flex-col gap-xs">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant transition-all rounded-lg group" href="../dashboard/code.html">
+<span class="material-symbols-outlined group-hover:text-primary">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant transition-all rounded-lg group" href="../prediction_history/code.html">
+<span class="material-symbols-outlined group-hover:text-primary">history</span>
+<span class="font-label-md text-label-md">Prediction History</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant transition-all rounded-lg group" href="../about_project/code.html">
+<span class="material-symbols-outlined group-hover:text-primary">info</span>
+<span class="font-label-md text-label-md">About Project</span>
+</a>
+</nav>
+<div class="mt-auto p-md bg-surface-container-highest rounded-xl border border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface mb-xs">Daily Analysis Limit</p>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-xs">75/100 analyzed today</p>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 md:ml-72 p-lg md:p-2xl mx-auto w-full px-2xl max-w-full">
+<!-- Welcome Banner -->
+<section class="mb-xl">
+<div class="relative overflow-hidden bg-primary-container text-on-primary-container p-xl rounded-xl clinical-shadow">
+<div class="relative z-10">
+<h1 class="font-headline-lg text-headline-lg mb-xs">Welcome to Clinical Workspace</h1>
+<p class="font-body-lg text-body-lg opacity-90 max-w-2xl">AI-powered skin lesion analysis. High-precision screening for early detection and clinical decision support.</p>
+</div>
+<!-- Decorative element -->
+<div class="absolute right-0 top-0 h-full w-1/3 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[180px] absolute -right-12 -top-12">biotech</span>
+</div>
+</div>
+</section>
+<!-- Dashboard Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Upload Image Card -->
+<!-- Prediction Result Card -->
+<div class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant clinical-shadow flex flex-col h-full lg:col-span-12">
+<div class="flex justify-between items-start mb-xl">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Analysis Results</h3>
+<p class="text-label-md text-on-surface-variant">Processed in 1.4s</p>
+</div>
+<span id="riskTag" class="bg-error-container text-error px-md py-xs rounded-full font-bold text-label-md animate-pulse">HIGH RISK</span>
+</div>
+<div class="flex-1 flex flex-col items-center text-center py-md">
+<div id="statusIcon" class="mb-md text-error">
+<span class="material-symbols-outlined text-[64px]" style="font-variation-settings: &quot;FILL&quot; 1;">warning</span>
+</div>
+<h4 id="diseaseName" class="font-headline-md text-headline-md text-on-background mb-base">Melanoma</h4>
+<p class="text-on-surface-variant text-body-md mb-xl">AI Confidence Score</p>
+<!-- Confidence Gauge Placeholder (CSS progress bar) -->
+<div class="w-full max-w-[200px] mb-lg relative mx-auto">
+<div class="h-4 w-full bg-surface-variant rounded-full overflow-hidden">
+<div id="confidenceBar" class="h-full bg-primary-container w-[96%]"></div>
+</div>
+<span id="confidenceText" class="absolute -top-6 right-0 font-mono-label text-primary font-bold">96%</span>
+</div>
+<div class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-md text-left mb-lg">
+<div class="flex items-center gap-sm mb-xs text-error font-bold text-body-md">
+<span class="material-symbols-outlined text-[18px]">emergency_home</span>
+                                Clinical Recommendation
+                            </div>
+<p id="recommendationText" class="text-body-md text-on-surface-variant leading-relaxed">
+                                Immediate specialist review required. This lesion exhibits high-confidence features associated with malignant melanoma. Consult a dermatologist for a biopsy within 48-72 hours.
+                            </p>
+</div>
+<button id="generateReportBtn" class="w-full bg-surface-container-lowest border border-primary text-primary px-xl py-md rounded-lg font-bold hover:bg-primary-fixed transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">print</span>
+                            Generate Patient Report
+                        </button>
+</div>
+</div>
+<!-- Detailed Information Card (Asymmetric Full Width) -->
+<section class="lg:col-span-12 bg-surface-container-lowest p-xl rounded-xl border border-outline-variant clinical-shadow px-2xl"><h3 class="font-headline-md text-headline-md text-on-surface mb-xl">Understanding Disease</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-lg"><div class="bg-surface-container-low p-lg rounded-lg border border-outline-variant"><h4 class="font-title-md text-title-md text-on-surface mb-sm">Symptoms</h4><p class="text-body-md text-on-surface-variant leading-relaxed">Look for the ABCDE signs: Asymmetry, Border irregularity, Color changes, Diameter &gt;6mm, and Evolving shape or size.</p></div><div class="bg-surface-container-low p-lg rounded-lg border border-outline-variant"><h4 class="font-title-md text-title-md text-on-surface mb-sm">Causes</h4><p class="text-body-md text-on-surface-variant leading-relaxed">Primary causes include prolonged UV exposure from sunlight or tanning beds, genetic predisposition, and a history of severe sunburns.</p></div><div class="bg-surface-container-low p-lg rounded-lg border border-outline-variant"><h4 class="font-title-md text-title-md text-on-surface mb-sm">Preventions</h4><p class="text-body-md text-on-surface-variant leading-relaxed">Protect your skin by using SPF 50+, wearing protective clothing, avoiding peak sun hours, and scheduling annual professional skin checks.</p></div></div></section>
+    <!-- Unified Footer -->
+    <footer class="global-footer">
+        <div class="global-footer-brand">
+            <span class="global-footer-logo">DermaScan AI</span>
+            <span class="global-footer-authors">Made by Hitanshu, Ishani and Dev © 2026</span>
+        </div>
+        <div class="global-footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Contact Support</a>
+        </div>
+    </footer>
+</div>
+</main>
+</div>
+<script>
+        // Micro-interactions for button active states
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Load prediction details from LocalStorage
+            const predictionData = JSON.parse(localStorage.getItem('current_prediction'));
+            if (!predictionData) {
+                alert("No prediction data found. Please run a scan first.");
+                window.location.href = '../dashboard/code.html';
+                return;
+            }
+
+            const diseaseName = document.getElementById('diseaseName');
+            const riskTag = document.getElementById('riskTag');
+            const statusIcon = document.getElementById('statusIcon');
+            const confidenceText = document.getElementById('confidenceText');
+            const confidenceBar = document.getElementById('confidenceBar');
+            const recommendationText = document.getElementById('recommendationText');
+
+            const prediction = predictionData.prediction;
+            const confidence = predictionData.confidence;
+            const risk = predictionData.risk;
+            const recommendation = predictionData.recommendation;
+
+            // Display fields
+            diseaseName.textContent = prediction;
+            confidenceText.textContent = confidence.toFixed(1) + "%";
+            confidenceBar.style.width = confidence + "%";
+            recommendationText.textContent = recommendation;
+            
+            // Customize based on risk
+            riskTag.textContent = risk;
+            if (risk === "HIGH RISK") {
+                riskTag.className = "bg-error-container text-error px-md py-xs rounded-full font-bold text-label-md animate-pulse";
+                statusIcon.className = "mb-md text-error";
+                statusIcon.innerHTML = '<span class="material-symbols-outlined text-[64px]" style="font-variation-settings: \'FILL\' 1;">warning</span>';
+            } else if (risk === "MEDIUM RISK") {
+                riskTag.className = "bg-yellow-100 text-yellow-800 px-md py-xs rounded-full font-bold text-label-md";
+                statusIcon.className = "mb-md text-yellow-600";
+                statusIcon.innerHTML = '<span class="material-symbols-outlined text-[64px]" style="font-variation-settings: \'FILL\' 1;">report</span>';
+            } else { // LOW RISK
+                riskTag.className = "bg-green-100 text-green-800 px-md py-xs rounded-full font-bold text-label-md";
+                statusIcon.className = "mb-md text-green-600";
+                statusIcon.innerHTML = '<span class="material-symbols-outlined text-[64px]" style="font-variation-settings: \'FILL\' 1;">check_circle</span>';
+            }
+
+            // PDF Report Generator
+            const generateReportBtn = document.getElementById('generateReportBtn');
+            generateReportBtn.addEventListener('click', () => {
+                try {
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF();
+
+                    // Document branding
+                    doc.setFillColor(0, 74, 198); // primary theme color
+                    doc.rect(0, 0, 210, 40, 'F');
+                    doc.setTextColor(255, 255, 255);
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(22);
+                    doc.text("DermaScan AI - Clinical Analysis Report", 15, 25);
+                    
+                    // Patient details section
+                    doc.setTextColor(50, 50, 50);
+                    doc.setFontSize(11);
+                    doc.setFont("helvetica", "normal");
+                    
+                    const reportDate = new Date(predictionData.date || new Date()).toLocaleString();
+                    const fileName = predictionData.filename || "N/A";
+                    
+                    doc.setFont("helvetica", "bold");
+                    doc.text("ANALYSIS METADATA", 15, 55);
+                    doc.setFont("helvetica", "normal");
+                    doc.text(`Date of Analysis: ${reportDate}`, 15, 63);
+                    doc.text(`Image Source: ${fileName}`, 15, 70);
+                    doc.text("Diagnostic Model: Keras CNN / Classical SVM (v2.4)", 15, 77);
+
+                    doc.line(15, 82, 195, 82);
+
+                    // Results section
+                    doc.setFont("helvetica", "bold");
+                    doc.text("SCREENING RESULTS", 15, 93);
+                    
+                    doc.text("Predicted Lesion:", 15, 103);
+                    doc.setFont("helvetica", "normal");
+                    doc.text(prediction, 60, 103);
+
+                    doc.setFont("helvetica", "bold");
+                    doc.text("AI Confidence Score:", 15, 111);
+                    doc.setFont("helvetica", "normal");
+                    doc.text(`${confidence.toFixed(2)}%`, 60, 111);
+
+                    doc.setFont("helvetica", "bold");
+                    doc.text("Assessed Risk Level:", 15, 119);
+                    if (risk === "HIGH RISK") {
+                        doc.setTextColor(186, 26, 26); // red
+                    } else if (risk === "MEDIUM RISK") {
+                        doc.setTextColor(202, 138, 4); // yellow/orange
+                    } else {
+                        doc.setTextColor(22, 163, 74); // green
+                    }
+                    doc.text(risk, 60, 119);
+                    doc.setTextColor(50, 50, 50); // reset to gray
+
+                    doc.line(15, 126, 195, 126);
+
+                    // Recommendation section
+                    doc.setFont("helvetica", "bold");
+                    doc.text("CLINICAL RECOMMENDATION", 15, 137);
+                    doc.setFont("helvetica", "normal");
+                    
+                    const recLines = doc.splitTextToSize(recommendation, 180);
+                    doc.text(recLines, 15, 145);
+
+                    doc.line(15, 185, 195, 185);
+
+                    // Disclaimer
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(9);
+                    doc.text("MEDICAL DISCLAIMER:", 15, 195);
+                    doc.setFont("helvetica", "oblique");
+                    const disclaimerText = "DermaScan AI is an artificial intelligence-based decision support tool. It does not replace the professional clinical judgment of a licensed dermatologist. All findings should be clinically validated via biopsy or visual check by a medical professional.";
+                    const discLines = doc.splitTextToSize(disclaimerText, 180);
+                    doc.text(discLines, 15, 201);
+
+                    // Sign-off
+                    doc.setFont("helvetica", "normal");
+                    doc.text("Report generated by: DermaScan AI Clinical Workspace Suite", 15, 240);
+                    doc.text("Made by Hitanshu, Ishani, and Dev © 2026", 15, 246);
+
+                    // Save PDF
+                    const cleanName = prediction.toLowerCase().replace(/\s+/g, '_');
+                    doc.save(`DermaScan_Report_${cleanName}.pdf`);
+                    
+                } catch (err) {
+                    console.error("Failed to generate PDF:", err);
+                    alert("Failed to generate PDF: " + err.message);
+                }
+            });
+        });
+    </script>
+
+
+</body></html>
